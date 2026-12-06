@@ -1,0 +1,24 @@
+title: Agent Asked The Honeypot For A Tool That Does Not Exist
+id: 8b43048e-6909-40ed-8301-60d2c741df4f
+status: experimental
+description: |
+  A call named a tool the decoy server doesn't offer. Points to tool-name guessing
+  or a name with hidden characters. MITRE ATLAS AML.T0053 (AI Agent Tool Invocation).
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  product: agent_honeypot
+  service: alerts
+detection:
+  selection:
+    event: unknown_tool_call
+  condition: selection
+fields:
+  - tool
+  - caller.id
+  - args_sha256
+falsepositives:
+  - A client built for a different MCP server pointed here by mistake
+level: medium

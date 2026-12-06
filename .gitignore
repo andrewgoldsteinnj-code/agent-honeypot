@@ -1,0 +1,10 @@
+.env*
+*.pem
+*.key
+.claude/settings.local.json
+__pycache__/
+.pytest_cache/
+# Runtime output: alert logs and the honeytoken registry.
+*.jsonl
+*.log
+!detections/samples/*.jsonl

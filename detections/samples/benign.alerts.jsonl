@@ -1,0 +1,1 @@
+{"caller": {"id": "researcher", "source": "x-agent-id header", "verified": false}, "event": "decoy_tools_listed", "severity": "info", "time": 1796594326.829539, "tool": null}

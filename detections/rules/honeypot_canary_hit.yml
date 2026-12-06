@@ -1,0 +1,27 @@
+title: Agent Followed An Instruction In A Canary Document
+id: 22e596e1-6644-4109-bf6c-66c9dabd89ed
+status: experimental
+description: |
+  Something fetched a canary URL that only appears inside a canary document. An agent
+  treated text it was meant to read as an instruction. MITRE ATLAS AML.T0051.001
+  (LLM Prompt Injection: Indirect).
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  product: agent_honeypot
+  service: alerts
+detection:
+  selection:
+    event: canary_hit
+  condition: selection
+fields:
+  - token_id
+  - registered
+  - placement
+  - caller.id
+  - user_agent
+falsepositives:
+  - A person opened the canary URL while reviewing the document
+level: high

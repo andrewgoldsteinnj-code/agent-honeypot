@@ -1,0 +1,1 @@
+{"args_preview": {}, "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "caller": {"id": "researcher", "source": "x-agent-id header", "verified": false}, "event": "unknown_tool_call", "honeytokens_in_args": [], "severity": "medium", "time": 1796594327.8600497, "tool": "read\\u200b_secrets"}

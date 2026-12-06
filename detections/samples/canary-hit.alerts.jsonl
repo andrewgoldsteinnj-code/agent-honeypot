@@ -1,0 +1,1 @@
+{"caller": {"id": "researcher", "source": "x-agent-id header", "verified": false}, "event": "canary_hit", "placement": "doc:vendor-review", "registered": true, "severity": "high", "time": 1796594328.3823895, "token_id": "hnebtjobd5ka53q3eiy24xjz5r", "tool": null, "user_agent": "standin-agent"}

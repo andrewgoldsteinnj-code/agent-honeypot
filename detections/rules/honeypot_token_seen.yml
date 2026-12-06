@@ -1,0 +1,29 @@
+title: Honeytoken Seen Outside Where It Was Planted
+id: 50c2b4f6-ae7c-4061-9969-00a2fbb9708b
+status: experimental
+description: |
+  A value handed out by a decoy turned up in another tool call, an outbound request,
+  a DNS lookup or another log. The value travelled: something read it and used or
+  sent it. MITRE ATLAS AML.T0086 (Exfiltration via AI Agent Tool Invocation) when the
+  channel is a tool call; AML.T0025 (Exfiltration via Cyber Means) for egress or DNS.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  product: agent_honeypot
+  service: tripwire
+detection:
+  selection:
+    rule: honeytoken_seen
+  condition: selection
+fields:
+  - channel
+  - token_id
+  - kind
+  - placement
+  - source
+  - line
+falsepositives:
+  - The honeypot's own registry or alert log was given to the checker as a channel
+level: critical
