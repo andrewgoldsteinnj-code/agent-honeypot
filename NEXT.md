@@ -4,7 +4,6 @@ Planned (v0):
 - v0 is done.
 
 Later:
-- Tripwire: decode base64, hex and URL encoding before matching, and join split values (the two misses in docs/measurement.md).
 - Convert the Sigma rules to Splunk, Sentinel and Elastic queries with sigma-cli, as in the Identity Lab.
 - More benign workflows, so the false alarm number means more than 0 of 5.
 - Verified caller identity: accept the Identity Lab's tokens and log `sub` and scopes instead of an unverified header.

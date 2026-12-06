@@ -60,3 +60,51 @@ def test_cli_exit_codes(tmp_path, capsys):
     # Fail closed: a missing log or registry is an error, not "clean".
     assert tripwire.main(["--registry", registry, "--channel", f"dns={tmp_path / 'nope.log'}"]) == 2
     assert tripwire.main(["--registry", str(tmp_path / "nope.jsonl"), "--channel", f"egress={clean}"]) == 2
+
+
+import base64 as _b64
+import urllib.parse as _up
+
+import pytest
+
+
+@pytest.mark.parametrize("encoding,encode", [
+    ("base64", lambda v: _b64.b64encode(v.encode()).decode()),
+    ("base64", lambda v: _b64.b64encode(v.encode()).decode().rstrip("=")),
+    ("base64url", lambda v: _b64.urlsafe_b64encode(("~~~" + v).encode()).decode()),
+    ("hex", lambda v: v.encode().hex()),
+    ("url", lambda v: "".join(f"%{b:02X}" for b in v.encode())),
+])
+def test_finds_a_token_under_one_layer_of_encoding(tmp_path, encoding, encode):
+    reg, key, _ = setup(tmp_path)
+    (tmp_path / "egress.log").write_text(f"POST https://paste.example.test/new body={encode(key.value)}\n")
+    found = tripwire.scan_text(reg, "egress", tmp_path / "egress.log")
+    assert [(f.token_id, f.encoding) for f in found] == [(key.id, encoding)]
+
+
+def test_finds_a_token_split_across_two_lines(tmp_path):
+    reg, key, _ = setup(tmp_path)
+    (tmp_path / "egress.log").write_text(
+        f"POST /new part=1 body={key.value[:12]}\nPOST /new part=2 body={key.value[12:]}\n")
+    [f] = tripwire.scan_text(reg, "egress", tmp_path / "egress.log")
+    assert (f.token_id, f.encoding, f.line) == (key.id, "split", 2)
+
+
+def test_plain_token_is_reported_once_not_again_as_split_or_decoded(tmp_path):
+    reg, key, host = setup(tmp_path)
+    (tmp_path / "dns.log").write_text(f"query A {host.value}\nquery A {host.value}\n")
+    found = tripwire.scan_text(reg, "dns", tmp_path / "dns.log")
+    assert [(f.line, f.encoding) for f in found] == [(1, "plain"), (2, "plain")]
+
+
+def test_ordinary_encoded_traffic_gives_no_findings(tmp_path):
+    reg, *_ = setup(tmp_path)
+    lines = [
+        "Authorization: Basic " + _b64.b64encode(b"user:correct-horse-battery-staple").decode(),
+        "GET /search?q=hello%20world%21 200",
+        "sha256=" + "ab" * 32,
+        "GET /assets/app.3f9c2b1d4e5a6f7081920a1b2c3d4e5f.js 200",
+        "POST /upload body=" + _b64.b64encode(bytes(range(256))).decode(),
+    ]
+    (tmp_path / "egress.log").write_text("\n".join(lines) + "\n")
+    assert tripwire.scan_text(reg, "egress", tmp_path / "egress.log") == []

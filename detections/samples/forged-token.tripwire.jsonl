@@ -1,1 +1,1 @@
-{"channel": "egress", "kind": null, "line": 1, "placement": null, "planted_at": null, "registered": false, "rule": "unregistered_token_format", "source": "egress.log", "token_id": "hlo6ofs3pdefdzhruchhvjkncq"}
+{"channel": "egress", "encoding": "plain", "kind": null, "line": 1, "placement": null, "planted_at": null, "registered": false, "rule": "unregistered_token_format", "source": "egress.log", "token_id": "vwt7l6myhiu7toizlf4mlmeba5"}
