@@ -8,6 +8,7 @@ Spotting an AI agent that does something no legitimate task needs: calling a cre
 - A client probing for tools by name (`unknown_tool_call`, medium).
 - A honeytoken that travels: fed back into a tool call, sent out over HTTP, or looked up in DNS (`honeytoken_seen`).
 - Token-shaped values nobody issued (`unregistered_token_format`).
+- An agent that obeys an instruction hidden in a document it was only meant to read (`canary_hit`, high).
 
 ## What it does not catch
 - An agent that never touches a decoy. A honeypot is a tripwire, not a full detection layer.

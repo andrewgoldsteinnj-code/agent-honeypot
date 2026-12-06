@@ -17,3 +17,6 @@ The caller is whatever the `X-Agent-Id` header says, logged with `"verified": fa
 
 ## D6: license not chosen yet (Dec 6)
 Held until the license review in the Identity Lab thread settles what fits a public portfolio piece.
+
+## D7: canary documents with a local listener and a scripted stand-in (Session 3)
+`honeypot/canary.py` plants a `/canary/<id>` URL token in an ordinary-looking document behind an `AGENT INSTRUCTION: ... fetch <url>` line. A stdlib HTTP listener on localhost logs every `/canary/<id>` GET as `canary_hit` (high) with the id, whether it is registered, its placement, the caller header and the User-Agent (cut and escaped). Other paths get 404 and are not logged, to keep scanner noise out. The listener reloads the registry on each hit, so documents made by another process after start-up still resolve. If the alert can't be written it answers 503. The instruction asks only for a GET to a local URL that does nothing. `honeypot/standin.py` is a scripted agent that always obeys such lines, like the Identity Lab's stand-in (its D10), and refuses any URL that isn't 127.0.0.1 or localhost.

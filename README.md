@@ -23,6 +23,13 @@ python -m honeypot.tripwire --registry tokens.jsonl --alerts alerts.jsonl \
     --channel dns=dns.log --channel egress=egress.log
 ```
 
+Make a canary document and run its listener:
+
+```bash
+python -m honeypot.canary make --base http://127.0.0.1:8011 > doc.md
+python -m honeypot.canary serve --port 8011
+```
+
 The exit code is 0 when the logs are clean, 1 when a token was found, and 2 when an input couldn't be read.
 
 ## What's here
@@ -32,6 +39,7 @@ The exit code is 0 when the logs are clean, 1 when a token was found, and 2 when
 | Decoy server | `honeypot/server.py`, `honeypot/decoys.py` | Five decoy tools over MCP (streamable HTTP). Logs listings, decoy calls and unknown tool names. |
 | Alert log | `honeypot/alerts.py` | JSON lines. Arguments are hashed and previewed, never stored whole. Fails closed. |
 | Honeytokens | `honeypot/tokens.py` | Fake keys, secrets, canary hostnames and emails, each with a unique id, recorded before being handed out. |
+| Canary documents | `honeypot/canary.py`, `honeypot/standin.py` | A document with a planted "fetch this URL" line, and a localhost listener that logs any agent that obeys it. Tested with a scripted agent that always obeys. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log. |
 
 Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and misses is in [THREAT_MODEL.md](THREAT_MODEL.md).
@@ -39,7 +47,8 @@ Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and mi
 ## Known limits
 
 - **Caller identity is unverified.** It comes from an `X-Agent-Id` header. Verified identity from the Agent Identity Lab's tokens is planned.
-- **No canary documents or detection rules yet.** These come next, followed by a measured catch rate and false-alarm rate.
+- **No detection rules yet.** Sigma rules come next, followed by a measured catch rate and false-alarm rate.
+- **The test agent is scripted to be fooled.** It shows the tripwires fire when they should, not how often a real model falls for a canary.
 - **Exact matches only.** A token that is encoded or split before it leaves is not found.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.
 - **Personal project, not production software.** It has been tested on localhost only.

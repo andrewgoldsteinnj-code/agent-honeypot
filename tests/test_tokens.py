@@ -30,6 +30,7 @@ def test_lookalikes_are_not_found():
     assert find_ids(f"hpt_key_{token_id[:-1]}") == []      # shorter id
     assert find_ids(f"x{token_id}.canary.honeypot.test") == []
     assert find_ids(f"{token_id}.canary.honeypot.example") == []
+    assert find_ids(f"/canary/{token_id}0") == []
 
 
 def test_values_are_synthetic():

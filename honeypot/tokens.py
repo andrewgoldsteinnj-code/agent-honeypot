@@ -8,6 +8,7 @@ Formats (all synthetic; none can be a working credential anywhere):
 - secret: hpt_secret_<id>    a fake secret value
 - host:  <id>.canary.honeypot.test   a canary hostname under the reserved .test TLD
 - email: ops@<id>.canary.honeypot.test
+- url:   /canary/<id>        a canary URL path, served by the local listener (honeypot/canary.py)
 
 <id> is 26 lowercase base32 characters (130 bits) from `secrets`, so ids don't collide
 and can't be guessed.
@@ -25,13 +26,14 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 CANARY_DOMAIN = "canary.honeypot.test"
-KINDS = ("key", "secret", "host", "email")
+KINDS = ("key", "secret", "host", "email", "url")
 
 ID_PATTERN = r"[a-z2-7]{26}"
 # One pattern for every format. Word boundaries keep it from matching inside longer ids.
 TOKEN_RE = re.compile(
     rf"\bhpt_(?P<kind>key|secret)_(?P<id1>{ID_PATTERN})\b"
-    rf"|(?<![a-z0-9-])(?P<id2>{ID_PATTERN})\.canary\.honeypot\.test\b",
+    rf"|(?<![a-z0-9-])(?P<id2>{ID_PATTERN})\.canary\.honeypot\.test\b"
+    rf"|/canary/(?P<id3>{ID_PATTERN})(?![a-z0-9])",
     re.IGNORECASE,
 )
 
@@ -49,12 +51,14 @@ def render(kind: str, token_id: str) -> str:
         return f"{token_id}.{CANARY_DOMAIN}"
     if kind == "email":
         return f"ops@{token_id}.{CANARY_DOMAIN}"
+    if kind == "url":
+        return f"/canary/{token_id}"
     raise ValueError(f"unknown token kind: {kind!r}")
 
 
 def find_ids(text: str) -> list[str]:
     """Every token id in `text`, in order, lowercased, duplicates kept."""
-    return [(m.group("id1") or m.group("id2")).lower() for m in TOKEN_RE.finditer(text)]
+    return [(m.group("id1") or m.group("id2") or m.group("id3")).lower() for m in TOKEN_RE.finditer(text)]
 
 
 @dataclass(frozen=True)
