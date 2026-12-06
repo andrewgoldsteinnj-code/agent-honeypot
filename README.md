@@ -50,7 +50,6 @@ These numbers show the tripwires fire when touched and stay quiet otherwise. The
 | Alert log | `honeypot/alerts.py` | JSON lines. Arguments are hashed and previewed, never stored whole. Fails closed. |
 | Honeytokens | `honeypot/tokens.py` | Fake keys, secrets, canary hostnames and emails, each with a unique id, recorded before being handed out. |
 | Canary documents | `honeypot/canary.py`, `honeypot/standin.py` | A document with a planted "fetch this URL" line, and a localhost listener that logs any agent that obeys it. Tested with a scripted agent that always obeys. |
-| Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log, including under one layer of encoding or split in two. |
 | Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs, and the same rules as Splunk, Elastic and Sentinel queries. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log. |

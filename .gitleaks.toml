@@ -1,11 +1,21 @@
-# Honeytokens in detections/samples are synthetic and can't be real credentials (DECISIONS D3).
+# Honeytokens are synthetic and can't be real credentials (DECISIONS D3).
 # Allow exactly their formats; every other default rule still applies.
 [extend]
 useDefault = true
 
-[allowlist]
-description = "synthetic honeytokens"
+[[allowlists]]
+description = "synthetic honeytoken values"
 regexes = [
   '''hpt_(key|secret)_[a-z2-7]{26}''',
   '''[a-z2-7]{26}\.canary\.honeypot\.test''',
 ]
+
+# Bare canary ids in the committed detection samples. Both conditions must hold:
+# the file is a sample and the match is a token_id field. Samples get new ids on every
+# regeneration, so per-commit fingerprints in .gitleaksignore would need redoing each time.
+[[allowlists]]
+description = "canary ids in detection samples"
+condition = "AND"
+paths = ['''^detections/samples/[^/]+\.jsonl$''']
+regexTarget = "line"
+regexes = ['''"token_id": "[a-z2-7]{26}"''']
