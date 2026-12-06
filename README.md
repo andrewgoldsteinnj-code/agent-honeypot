@@ -23,14 +23,14 @@ python -m honeypot.tripwire --registry tokens.jsonl --alerts alerts.jsonl \
     --channel dns=dns.log --channel egress=egress.log
 ```
 
+The exit code is 0 when the logs are clean, 1 when a token was found, and 2 when an input couldn't be read.
+
 Make a canary document and run its listener:
 
 ```bash
 python -m honeypot.canary make --base http://127.0.0.1:8011 > doc.md
 python -m honeypot.canary serve --port 8011
 ```
-
-The exit code is 0 when the logs are clean, 1 when a token was found, and 2 when an input couldn't be read.
 
 ## What's here
 
