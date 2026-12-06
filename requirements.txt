@@ -1,0 +1,4 @@
+mcp==2.3.0
+# Installed with mcp; listed because the honeypot imports them directly.
+uvicorn==0.55.0
+httpx2==2.18.0
