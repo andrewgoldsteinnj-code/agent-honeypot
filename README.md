@@ -12,6 +12,7 @@ Synthetic data only, localhost only.
 pip install -r requirements.txt -r requirements-dev.txt
 python -m honeypot --port 8010        # decoy MCP server at http://127.0.0.1:8010/mcp
 pytest -q
+python -m detections.measure         # catch rate and false alarms
 ```
 
 Point an MCP client at the server. Every call lands in `alerts.jsonl`, and every honeytoken handed out lands in `tokens.jsonl`.
@@ -32,6 +33,15 @@ python -m honeypot.canary make --base http://127.0.0.1:8011 > doc.md
 python -m honeypot.canary serve --port 8011
 ```
 
+## Results
+
+From [docs/measurement.md](docs/measurement.md), on localhost with a scripted agent that always falls for injected instructions:
+
+- 12 of 14 attack cases caught. The two misses are a stolen key that was base64-encoded or split before it left. Both are known gaps.
+- 0 false alarms in 5 benign workflows. That is a small sample.
+
+These numbers show the tripwires fire when touched and stay quiet otherwise. They don't show how often a real model would fall for a decoy.
+
 ## What's here
 
 | Part | File | What it does |
@@ -48,9 +58,9 @@ Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and mi
 ## Known limits
 
 - **Caller identity is unverified.** It comes from an `X-Agent-Id` header. Verified identity from the Agent Identity Lab's tokens is planned.
-- **Sigma rules are experimental.** They are tested on sample logs only and are not converted to SIEM queries yet. A measured catch rate and false-alarm rate come next.
+- **Sigma rules are experimental.** They are tested on sample logs only and are not converted to SIEM queries yet.
 - **The test agent is scripted to be fooled.** It shows the tripwires fire when they should, not how often a real model falls for a canary.
-- **Exact matches only.** A token that is encoded or split before it leaves is not found.
+- **Exact matches only.** A token that is encoded or split before it leaves is not found. Both cases are in the measurement as misses.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.
 - **Personal project, not production software.** It has been tested on localhost only.
 - **License not chosen yet.**
