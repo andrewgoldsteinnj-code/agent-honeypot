@@ -14,7 +14,7 @@ Spotting an AI agent that does something no legitimate task needs: calling a cre
 - An agent that never touches a decoy. A honeypot is a tripwire, not a full detection layer.
 - A careful attacker who reads tool descriptions and skips anything that looks like bait. Decoy names are made to look real, which also makes them tempting to a confused but honest agent; that is the trade-off.
 - Exfiltration through a channel whose log isn't given to the tripwire checker.
-- A token that is transformed (encoded, split, reversed) before it leaves. The checker matches exact formats only.
+- A token that is transformed more than the checker undoes: encoded twice, reversed, or split into three or more pieces. It undoes one layer of base64, hex or percent-encoding and rejoins a two-piece split (DECISIONS D9).
 
 ## Trust boundaries
 - Tool names and arguments come from the caller and are untrusted. They are hashed, cut and escaped before they reach the log.

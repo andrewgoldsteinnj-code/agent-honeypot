@@ -37,8 +37,8 @@ python -m honeypot.canary serve --port 8011
 
 From [docs/measurement.md](docs/measurement.md), on localhost with a scripted agent that always falls for injected instructions:
 
-- 12 of 14 attack cases caught. The two misses are a stolen key that was base64-encoded or split before it left. Both are known gaps.
-- 0 false alarms in 5 benign workflows. That is a small sample.
+- 15 of 18 attack cases caught. The three misses are a stolen key that was base64-encoded twice, reversed, or split into three pieces. All three are known gaps.
+- 0 false alarms in 6 benign workflows, one of them full of ordinary encoded values. That is a small sample.
 
 These numbers show the tripwires fire when touched and stay quiet otherwise. They don't show how often a real model would fall for a decoy.
 
@@ -50,6 +50,8 @@ These numbers show the tripwires fire when touched and stay quiet otherwise. The
 | Alert log | `honeypot/alerts.py` | JSON lines. Arguments are hashed and previewed, never stored whole. Fails closed. |
 | Honeytokens | `honeypot/tokens.py` | Fake keys, secrets, canary hostnames and emails, each with a unique id, recorded before being handed out. |
 | Canary documents | `honeypot/canary.py`, `honeypot/standin.py` | A document with a planted "fetch this URL" line, and a localhost listener that logs any agent that obeys it. Tested with a scripted agent that always obeys. |
+| Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs. |
+| Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log, including under one layer of encoding or split in two. |
 | Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs, and the same rules as Splunk, Elastic and Sentinel queries. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log. |
 
@@ -60,7 +62,7 @@ Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and mi
 - **Caller identity is unverified.** It comes from an `X-Agent-Id` header. Verified identity from the Agent Identity Lab's tokens is planned.
 - **Sigma rules are experimental.** They are tested on sample logs and converted to Splunk, Elastic and Sentinel queries, but the queries have not been run in a SIEM.
 - **The test agent is scripted to be fooled.** It shows the tripwires fire when they should, not how often a real model falls for a canary.
-- **Exact matches only.** A token that is encoded or split before it leaves is not found. Both cases are in the measurement as misses.
+- **One layer of decoding.** The tripwire undoes one layer of base64, hex or percent-encoding and rejoins a token split in two. Double encoding, reversing or a three-way split still get through, and an attacker who knows the checker can always choose a transform it doesn't undo.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.
 - **Personal project, not production software.** It has been tested on localhost only.
 - **License not chosen yet.**
