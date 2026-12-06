@@ -10,6 +10,11 @@
 - Canary documents and local listener (`honeypot/canary.py`), scripted stand-in agent (`honeypot/standin.py`).
 - 40 tests.
 
+## 2026-12-06: local AppSec pipeline run (D8)
+- Ran gitleaks, OSV-Scanner, Semgrep and Syft locally with appsec-pipeline@48f21b9's pinned tools, because GitHub Actions can't start jobs on the account right now.
+- Semgrep: 200 rules, 0 findings. SBOM built.
+- gitleaks: 5 hits, all synthetic canary ids in detection samples; added to `.gitleaksignore`.
+- OSV: 4 blocking HIGH findings for `python-multipart` 0.0.9, a version OSV guessed without a lockfile. Added `requirements-lock.txt` (python-multipart 0.0.34): no findings.
 ## Dec 6: Sessions 4 and 5
 - Five Sigma rules with sample logs from local runs, checked against ATLAS data v5.6.0, tested with the Identity Lab's matcher.
 - Measurement (`python -m detections.measure`, `docs/measurement.md`): 12 of 14 attack cases caught, 0 false alarms in 5 benign workflows; both misses are known gaps.
