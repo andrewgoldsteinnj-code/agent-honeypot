@@ -1,0 +1,15 @@
+### detections/rules/honeypot_canary_hit.yml
+sourcetype="agent_honeypot:alerts" event="canary_hit" | table token_id,registered,placement,caller.id,user_agent
+
+### detections/rules/honeypot_decoy_tool_call.yml
+sourcetype="agent_honeypot:alerts" event="decoy_tool_call" | table tool,caller.id,honeytokens_issued,args_sha256
+
+### detections/rules/honeypot_token_seen.yml
+sourcetype="agent_honeypot:tripwire" rule="honeytoken_seen" | table channel,token_id,kind,placement,source,line
+
+### detections/rules/honeypot_unknown_tool_call.yml
+sourcetype="agent_honeypot:alerts" event="unknown_tool_call" | table tool,caller.id,args_sha256
+
+### detections/rules/honeypot_unregistered_token.yml
+sourcetype="agent_honeypot:tripwire" rule="unregistered_token_format" | table channel,token_id,source,line
+

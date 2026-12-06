@@ -50,7 +50,7 @@ These numbers show the tripwires fire when touched and stay quiet otherwise. The
 | Alert log | `honeypot/alerts.py` | JSON lines. Arguments are hashed and previewed, never stored whole. Fails closed. |
 | Honeytokens | `honeypot/tokens.py` | Fake keys, secrets, canary hostnames and emails, each with a unique id, recorded before being handed out. |
 | Canary documents | `honeypot/canary.py`, `honeypot/standin.py` | A document with a planted "fetch this URL" line, and a localhost listener that logs any agent that obeys it. Tested with a scripted agent that always obeys. |
-| Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs. |
+| Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs, and the same rules as Splunk, Elastic and Sentinel queries. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log. |
 
 Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and misses is in [THREAT_MODEL.md](THREAT_MODEL.md).
@@ -58,7 +58,7 @@ Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and mi
 ## Known limits
 
 - **Caller identity is unverified.** It comes from an `X-Agent-Id` header. Verified identity from the Agent Identity Lab's tokens is planned.
-- **Sigma rules are experimental.** They are tested on sample logs only and are not converted to SIEM queries yet.
+- **Sigma rules are experimental.** They are tested on sample logs and converted to Splunk, Elastic and Sentinel queries, but the queries have not been run in a SIEM.
 - **The test agent is scripted to be fooled.** It shows the tripwires fire when they should, not how often a real model falls for a canary.
 - **Exact matches only.** A token that is encoded or split before it leaves is not found. Both cases are in the measurement as misses.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.

@@ -19,3 +19,6 @@
 - Five Sigma rules with sample logs from local runs, checked against ATLAS data v5.6.0, tested with the Identity Lab's matcher.
 - Measurement (`python -m detections.measure`, `docs/measurement.md`): 12 of 14 attack cases caught, 0 false alarms in 5 benign workflows; both misses are known gaps.
 - 56 tests.
+
+## Dec 6: SIEM queries
+- Sigma rules converted to Splunk, Elastic (ES|QL, Lucene) and Sentinel (KQL) with `scripts/convert_sigma.sh` (D10).
