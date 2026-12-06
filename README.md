@@ -52,13 +52,15 @@ These numbers show the tripwires fire when touched and stay quiet otherwise. The
 | Canary documents | `honeypot/canary.py`, `honeypot/standin.py` | A document with a planted "fetch this URL" line, and a localhost listener that logs any agent that obeys it. Tested with a scripted agent that always obeys. |
 | Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs. |
 | Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log, including under one layer of encoding or split in two. |
+| Sigma rules | `detections/` | Five rules over the alert log and tripwire findings, with sample logs from real local runs, and the same rules as Splunk, Elastic and Sentinel queries. |
+| Tripwire checker | `honeypot/tripwire.py` | Finds planted tokens in tool calls, DNS logs, egress logs or any text log. |
 
 Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and misses is in [THREAT_MODEL.md](THREAT_MODEL.md).
 
 ## Known limits
 
 - **Caller identity is unverified.** It comes from an `X-Agent-Id` header. Verified identity from the Agent Identity Lab's tokens is planned.
-- **Sigma rules are experimental.** They are tested on sample logs only and are not converted to SIEM queries yet.
+- **Sigma rules are experimental.** They are tested on sample logs and converted to Splunk, Elastic and Sentinel queries, but the queries have not been run in a SIEM.
 - **The test agent is scripted to be fooled.** It shows the tripwires fire when they should, not how often a real model falls for a canary.
 - **One layer of decoding.** The tripwire undoes one layer of base64, hex or percent-encoding and rejoins a token split in two. Double encoding, reversing or a three-way split still get through, and an attacker who knows the checker can always choose a transform it doesn't undo.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.
