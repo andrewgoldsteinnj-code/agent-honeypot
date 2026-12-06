@@ -1,4 +1,4 @@
-# gitleaks findings checked by hand and accepted (DECISIONS D8).
+# gitleaks findings checked by hand and accepted (DECISIONS D11).
 # Synthetic canary ids in committed detection samples (honeypot/tokens.py), not credentials.
 c32f8b989641add2e30855683e516e2efffb0365:detections/samples/forged-token.tripwire.jsonl:generic-api-key:1
 c32f8b989641add2e30855683e516e2efffb0365:detections/samples/canary-hit.alerts.jsonl:generic-api-key:1

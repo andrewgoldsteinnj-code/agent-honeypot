@@ -10,7 +10,7 @@
 - Canary documents and local listener (`honeypot/canary.py`), scripted stand-in agent (`honeypot/standin.py`).
 - 40 tests.
 
-## 2026-12-06: local AppSec pipeline run (D8)
+## 2026-12-06: local AppSec pipeline run (D11)
 - Ran gitleaks, OSV-Scanner, Semgrep and Syft locally with appsec-pipeline@48f21b9's pinned tools, because GitHub Actions can't start jobs on the account right now.
 - Semgrep: 200 rules, 0 findings. SBOM built.
 - gitleaks: 5 hits, all synthetic canary ids in detection samples; added to `.gitleaksignore`.
@@ -21,6 +21,6 @@
 - 56 tests.
 
 ## Dec 6: tripwire decoding
-- One layer of base64, hex and percent-encoding, plus two-piece split rejoin (D9). Measurement now 15 of 18 attacks caught, 0 false alarms in 6 benign workflows; the three misses are double encoding, reversing and a three-way split. 64 tests.
+- One layer of base64, hex and percent-encoding, plus two-piece split rejoin (D9). Measurement now 15 of 18 attacks caught, 0 false alarms in 6 benign workflows; the three misses are double encoding, reversing and a three-way split. 68 tests with the SIEM query checks.
 ## Dec 6: SIEM queries
 - Sigma rules converted to Splunk, Elastic (ES|QL, Lucene) and Sentinel (KQL) with `scripts/convert_sigma.sh` (D10).
