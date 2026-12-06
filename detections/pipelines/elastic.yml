@@ -1,0 +1,28 @@
+name: agent-honeypot logs in Elasticsearch
+priority: 100
+transformations:
+  - id: honeypot_alerts_dataset
+    type: add_condition
+    conditions:
+      event.dataset: agent_honeypot.alerts
+    rule_conditions:
+      - type: logsource
+        product: agent_honeypot
+        service: alerts
+  - id: honeypot_tripwire_dataset
+    type: add_condition
+    conditions:
+      event.dataset: agent_honeypot.tripwire
+    rule_conditions:
+      - type: logsource
+        product: agent_honeypot
+        service: tripwire
+  # The alert log's top-level `event` (a string) would clash with ECS's `event` object
+  # (which holds event.dataset), so it is expected under `honeypot.event` at ingest.
+  - id: honeypot_event_field
+    type: field_name_mapping
+    mapping:
+      event: honeypot.event
+    rule_conditions:
+      - type: logsource
+        product: agent_honeypot

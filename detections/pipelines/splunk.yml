@@ -1,0 +1,19 @@
+name: agent-honeypot logs in Splunk
+priority: 100
+transformations:
+  - id: honeypot_alerts_sourcetype
+    type: add_condition
+    conditions:
+      sourcetype: agent_honeypot:alerts
+    rule_conditions:
+      - type: logsource
+        product: agent_honeypot
+        service: alerts
+  - id: honeypot_tripwire_sourcetype
+    type: add_condition
+    conditions:
+      sourcetype: agent_honeypot:tripwire
+    rule_conditions:
+      - type: logsource
+        product: agent_honeypot
+        service: tripwire

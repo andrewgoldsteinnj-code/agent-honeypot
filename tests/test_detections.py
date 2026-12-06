@@ -82,3 +82,20 @@ def test_every_scenario_has_both_logs():
         assert (SAMPLES / f"{name}.alerts.jsonl").is_file()
         assert (SAMPLES / f"{name}.tripwire.jsonl").is_file()
     assert set(sample_mod.SCENARIOS) == set(EXPECTED)
+
+
+CONVERTED = ROOT / "detections" / "converted"
+
+
+@pytest.mark.parametrize("target", ["splunk.txt", "elastic-esql.txt", "elastic-lucene.txt", "sentinel-kql.txt"])
+def test_converted_queries_cover_every_rule(target):
+    # scripts/convert_sigma.sh writes one "### <rule file>" block per rule. If a rule is
+    # added or renamed without running it again, this fails.
+    text = (CONVERTED / target).read_text(encoding="utf-8")
+    headers = sorted(l[4:] for l in text.splitlines() if l.startswith("### "))
+    assert headers == sorted(f"detections/rules/{p.name}" for p in RULE_FILES)
+    for path in RULE_FILES:
+        [rule] = load_rules([path])
+        value = next(iter(rule["detection"]["selection"].values()))
+        block = text.split(f"### detections/rules/{path.name}\n", 1)[1].split("\n### ", 1)[0]
+        assert value in block, f"{path.name}: {target} query lost its selection"

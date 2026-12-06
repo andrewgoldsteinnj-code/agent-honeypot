@@ -1,0 +1,15 @@
+### detections/rules/honeypot_canary_hit.yml
+from * metadata _id, _index, _version | where event.dataset=="agent_honeypot.alerts" and honeypot.event=="canary_hit"
+
+### detections/rules/honeypot_decoy_tool_call.yml
+from * metadata _id, _index, _version | where event.dataset=="agent_honeypot.alerts" and honeypot.event=="decoy_tool_call"
+
+### detections/rules/honeypot_token_seen.yml
+from * metadata _id, _index, _version | where event.dataset=="agent_honeypot.tripwire" and rule=="honeytoken_seen"
+
+### detections/rules/honeypot_unknown_tool_call.yml
+from * metadata _id, _index, _version | where event.dataset=="agent_honeypot.alerts" and honeypot.event=="unknown_tool_call"
+
+### detections/rules/honeypot_unregistered_token.yml
+from * metadata _id, _index, _version | where event.dataset=="agent_honeypot.tripwire" and rule=="unregistered_token_format"
+

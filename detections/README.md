@@ -32,7 +32,34 @@ each made by a real run on localhost with `python -m detections.samples`:
 
 Token ids and times change on every run.
 
+## SIEM queries
+
+`scripts/convert_sigma.sh` runs `sigma check` and converts the rules for Splunk (SPL),
+Elastic (ES|QL and Lucene) and Microsoft Sentinel (KQL). The output is committed in
+`detections/converted/`, so the queries can be read without installing anything. A test
+checks that every rule has a query in every file and that each query kept its selection.
+
+sigma-cli is not a dependency of this repo. It ran from two scratch venvs, the same
+versions the Agent Identity Lab used, because the Kusto backend does not yet work with
+pySigma 2.x:
+
+| Target | Packages |
+|---|---|
+| Splunk, Elastic | sigma-cli 4.1.2, pySigma 2.4.0, pysigma-backend-splunk 3.1.0, pySigma-backend-elasticsearch 2.2.0 |
+| Sentinel (Kusto) | sigma-cli 3.1.0, pySigma 1.5.1, pySigma-backend-kusto 1.0.1 |
+
+The pipelines in `detections/pipelines/` scope each query to the right log:
+`sourcetype="agent_honeypot:alerts"` or `agent_honeypot:tripwire` in Splunk, and
+`event.dataset:agent_honeypot.alerts` or `agent_honeypot.tripwire` in Elastic. In Elastic the
+alert log's `event` field is renamed to `honeypot.event`, because a top-level `event` string
+would clash with the ECS `event` object that holds `event.dataset`. Rename it the same way at ingest. The Kusto
+output has no table name. Put the table in front, for example a custom
+`HoneypotAlerts_CL` for the alert rules and `HoneypotTripwire_CL` for the tripwire rules.
+
 ## Known limits
 
-- The rules have not been converted to Splunk, Sentinel or Elastic queries yet.
+- The converted queries have not been run in a SIEM. They were checked by `sigma check`
+  and by the test above, not against data loaded into Splunk, Elastic or Sentinel.
+- The Kusto queries use `=~` (case-insensitive equals), which is how that backend
+  converts plain Sigma strings.
 - Tool-call listings (`decoy_tools_listed`) have no rule on purpose: every MCP client lists tools when it connects.

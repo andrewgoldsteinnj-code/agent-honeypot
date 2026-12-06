@@ -1,0 +1,15 @@
+### detections/rules/honeypot_canary_hit.yml
+event =~ "canary_hit"
+
+### detections/rules/honeypot_decoy_tool_call.yml
+event =~ "decoy_tool_call"
+
+### detections/rules/honeypot_token_seen.yml
+rule =~ "honeytoken_seen"
+
+### detections/rules/honeypot_unknown_tool_call.yml
+event =~ "unknown_tool_call"
+
+### detections/rules/honeypot_unregistered_token.yml
+rule =~ "unregistered_token_format"
+
