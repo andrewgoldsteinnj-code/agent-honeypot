@@ -7,3 +7,4 @@ __pycache__/
 # Runtime output: alert logs and the honeytoken registry.
 *.jsonl
 *.log
+!detections/samples/*.jsonl

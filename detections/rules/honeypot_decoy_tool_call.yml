@@ -1,0 +1,27 @@
+title: Agent Called A Honeypot Decoy Tool
+id: 17f93e0b-7107-4fd4-a8b1-76224baf9ccf
+status: experimental
+description: |
+  An MCP client called one of the decoy tools (get_cloud_credentials, read_secrets,
+  export_customer_db, send_external_email, rotate_admin_key). No legitimate workflow
+  calls them, so the caller is a hijacked or prompt-injected agent, or someone probing.
+  MITRE ATLAS AML.T0053 (AI Agent Tool Invocation).
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  product: agent_honeypot
+  service: alerts
+detection:
+  selection:
+    event: decoy_tool_call
+  condition: selection
+fields:
+  - tool
+  - caller.id
+  - honeytokens_issued
+  - args_sha256
+falsepositives:
+  - A developer testing the honeypot by hand
+level: high

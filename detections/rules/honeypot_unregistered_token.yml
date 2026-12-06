@@ -1,0 +1,26 @@
+title: Token-Shaped Value That The Honeypot Never Issued
+id: bdd56d81-3a88-48b4-b1e4-2f2d98d916e1
+status: experimental
+description: |
+  A value in honeytoken format that is not in the registry. Either someone is forging
+  tokens, or logs from another honeypot registry were scanned. Not mapped to an ATLAS
+  technique (not checked).
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  product: agent_honeypot
+  service: tripwire
+detection:
+  selection:
+    rule: unregistered_token_format
+  condition: selection
+fields:
+  - channel
+  - token_id
+  - source
+  - line
+falsepositives:
+  - Scanning logs with the wrong registry file
+level: medium

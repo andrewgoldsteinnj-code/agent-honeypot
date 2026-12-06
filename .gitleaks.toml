@@ -1,0 +1,11 @@
+# Honeytokens in detections/samples are synthetic and can't be real credentials (DECISIONS D3).
+# Allow exactly their formats; every other default rule still applies.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "synthetic honeytokens"
+regexes = [
+  '''hpt_(key|secret)_[a-z2-7]{26}''',
+  '''[a-z2-7]{26}\.canary\.honeypot\.test''',
+]
