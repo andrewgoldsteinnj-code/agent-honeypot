@@ -29,7 +29,7 @@ node demo/build/record.mjs                      # needs node, ffmpeg and the pla
 If `build/audio/` holds the narration, each scene lasts as long as its line. Without it the video is silent and the timing is estimated. `record.mjs` stops if `session.json` no longer matches what the narration claims (for example, a case that no longer ends in a denial). The shared helpers are in `build/lib.mjs`.
 
 ## Known limits
-- This copy has captions and no voice yet: `build/narrate.py` needs the vetted Kokoro files, which are not on the machine that recorded it. Run it, then `record.mjs` again, to add the voice.
+- The voice is Kokoro-82M (af_heart), synthetic, with pronunciation from a word list. Listen before sharing.
 - The video shows one local run with a scripted stand-in agent. It is not a test of how a real model behaves.
 - Caller names are unverified.
 - The evidence card repeats the test count from the run.
