@@ -24,3 +24,6 @@
 - One layer of base64, hex and percent-encoding, plus two-piece split rejoin (D9). Measurement now 15 of 18 attacks caught, 0 false alarms in 6 benign workflows; the three misses are double encoding, reversing and a three-way split. 68 tests with the SIEM query checks.
 ## Dec 6: SIEM queries
 - Sigma rules converted to Splunk, Elastic (ES|QL, Lucene) and Sentinel (KQL) with `scripts/convert_sigma.sh` (D10).
+
+## Dec 7: local check
+- Added `scripts/check.sh` (copied from agent-identity-lab, which copied it from appsec-pipeline) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep on the developer machine, same pins as CI. Run in a cloud sandbox: tests and gitleaks pass; the OSV and Semgrep stages could not run there (no route to api.osv.dev, no Docker), so run `scripts/check.sh` on a normal machine before merging.
