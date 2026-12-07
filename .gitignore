@@ -8,3 +8,5 @@ __pycache__/
 *.jsonl
 *.log
 !detections/samples/*.jsonl
+demo/build/audio/
+demo/build/timeline.json
