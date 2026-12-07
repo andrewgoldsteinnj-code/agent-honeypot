@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.350
+What if an AI agent reaches for a
+tool it was never given?
+
+2
+00:00:05.350 --> 00:00:12.150
+This honeypot offers decoy tools, like cloud credentials,
+that a normal agent has no reason to touch.
+
+3
+00:00:12.150 --> 00:00:20.150
+Every call is logged, and the fake values it hands back
+carry hidden ids, so a leak can be traced.
+
+4
+00:00:20.150 --> 00:00:23.350
+Everything is synthetic, and
+runs on this computer.
+
+5
+00:00:24.251 --> 00:00:31.051
+Here a hijacked agent asks the decoy for cloud
+credentials, then tries to email the key out.
+
+6
+00:00:31.051 --> 00:00:37.051
+Each call is one alert line, with the tool
+name, a severity, and who called.
+
+7
+00:00:37.051 --> 00:00:42.251
+The caller is marked unverified, because the
+name only comes from a header.
+
+8
+00:00:43.159 --> 00:00:45.959
+Next, the tripwire checker reads the logs.
+
+9
+00:00:45.959 --> 00:00:53.559
+It finds the same hidden id in a tool call, in an
+outbound request, and in a DNS lookup.
+
+10
+00:00:53.559 --> 00:00:57.159
+The checker only matches ids this
+honeypot handed out.
+
+11
+00:00:57.159 --> 00:01:03.159
+The network lines here are written by the test
+setup, standing in for real logs.
+
+12
+00:01:04.067 --> 00:01:06.867
+Two detection rules fire on these logs.
+
+13
+00:01:06.867 --> 00:01:14.067
+One says a decoy tool was called, and the other says
+a planted value turned up somewhere else.
+
+14
+00:01:14.067 --> 00:01:18.067
+The same rules are converted for
+Splunk, Elastic and Sentinel.
+
+15
+00:01:18.975 --> 00:01:22.175
+Across eighteen attack cases, the
+rules catch fifteen.
+
+16
+00:01:22.175 --> 00:01:31.375
+The three misses are a stolen key encoded twice, reversed, or split
+into three pieces, and they are in the set on purpose.
+
+17
+00:01:31.375 --> 00:01:36.975
+There were no false alarms in six ordinary
+workflows, which is a small sample.
+
+18
+00:01:37.883 --> 00:01:42.283
+The test suite passed in the run
+that made this video.
+
+19
+00:01:42.283 --> 00:01:45.883
+Every number on screen came
+from running the code.
+
+20
+00:01:45.883 --> 00:01:56.683
+The agent here is a script built to fall for injected instructions, so this
+shows the tripwires fire when touched, not how often a real model would.
+
+21
+00:01:57.599 --> 00:02:01.999
+Caller names stay unverified until they
+come from a verified token.
+
+22
+00:02:01.999 --> 00:02:07.199
+It runs on localhost only, and the decoys
+log, they never fight back.
+
+23
+00:02:07.199 --> 00:02:08.799
+The voice is synthetic.

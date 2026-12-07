@@ -27,3 +27,6 @@
 
 ## Dec 7: local check
 - Added `scripts/check.sh` (copied from agent-identity-lab, which copied it from appsec-pipeline) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep on the developer machine, same pins as CI. Run in a cloud sandbox: tests and gitleaks pass; the OSV and Semgrep stages could not run there (no route to api.osv.dev, no Docker), so run `scripts/check.sh` on a normal machine before merging.
+
+## 2026-12-07: recorded demo (D11)
+- Added `demo/`: a video of about 2 minutes 10 seconds with closed captions (a second copy has the captions burned in) and a click-through page. It shows a decoy call, the same honeytoken in a tool call, an outbound request and a DNS lookup, the two Sigma rules that fire, and the measurement (15 of 18 attacks caught, 0 of 6 benign workflows flagged, the three misses named). 68 tests passed during the capture. No voice yet.
