@@ -64,6 +64,6 @@ Design choices are in [DECISIONS.md](DECISIONS.md), and what this catches and mi
 - **One layer of decoding.** The tripwire undoes one layer of base64, hex or percent-encoding and rejoins a token split in two. Double encoding, reversing or a three-way split still get through, and an attacker who knows the checker can always choose a transform it doesn't undo.
 - **A honeypot only sees what touches it.** It complements access control and monitoring and does not replace them.
 - **Personal project, not production software.** It has been tested on localhost only.
-- **License not chosen yet.**
+- **License is MIT**, see LICENSE.
 
 Built with Claude Code and reviewed by Andrew Goldstein.
