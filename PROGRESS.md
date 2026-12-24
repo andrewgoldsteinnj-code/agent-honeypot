@@ -30,3 +30,6 @@
 
 ## 2026-12-07: recorded demo (D11)
 - Added `demo/`: a video of about 2 minutes 10 seconds with closed captions (a second copy has the captions burned in) and a click-through page. It shows a decoy call, the same honeytoken in a tool call, an outbound request and a DNS lookup, the two Sigma rules that fire, and the measurement (15 of 18 attacks caught, 0 of 6 benign workflows flagged, the three misses named). 68 tests passed during the capture. Voice added the same day (Kokoro af_heart, hashes checked).
+
+## 2026-12-16: re-pin the shared scan workflow
+- `ci.yml` pointed at appsec-pipeline commit 48f21b9, which no longer exists (the repo's history was reset to one commit when it went public). Re-pinned to d133d66, the commit agent-blast-radius and secure-repo-template use. The `with:` inputs are unchanged. D11 and the Dec 7 note still name 48f21b9 because that is the commit the local run used.
