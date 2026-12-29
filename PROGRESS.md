@@ -33,3 +33,8 @@
 
 ## 2026-12-16: re-pin the shared scan workflow
 - `ci.yml` pointed at appsec-pipeline commit 48f21b9, which no longer exists (the repo's history was reset to one commit when it went public). Re-pinned to d133d66, the commit agent-blast-radius and secure-repo-template use. The `with:` inputs are unchanged. D11 and the Dec 7 note still name 48f21b9 because that is the commit the local run used.
+
+## 2026-12-29: baseline files
+- Added SECURITY.md, `.github/CODEOWNERS`, `.github/dependabot.yml` (mcp and httpx2 grouped) and a PR template, plus `tests/test_repo_hygiene.py` (DECISIONS D12).
+- `CLAUDE.md` now says to run `scripts/check.sh` before every push or PR.
+- No change to the server, tokens, rules or measurement.
