@@ -15,6 +15,7 @@ Spotting an AI agent that does something no legitimate task needs: calling a cre
 - A careful attacker who reads tool descriptions and skips anything that looks like bait. Decoy names are made to look real, which also makes them tempting to a confused but honest agent; that is the trade-off.
 - Exfiltration through a channel whose log isn't given to the tripwire checker.
 - A token that is transformed more than the checker undoes: encoded twice, reversed, or split into three or more pieces. It undoes one layer of base64, hex or percent-encoding and rejoins a two-piece split (DECISIONS D9).
+- An encoded token inside a tool call's arguments. The server looks for tokens in the arguments as plain text before it writes the alert and does not decode there, so only a plain token fed back into a call is flagged. The decoy call that issued the token is still logged (DECISIONS D13).
 
 ## Trust boundaries
 - Tool names and arguments come from the caller and are untrusted. They are hashed, cut and escaped before they reach the log.
