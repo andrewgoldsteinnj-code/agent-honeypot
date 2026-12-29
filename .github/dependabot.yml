@@ -1,0 +1,30 @@
+# Version updates for the pinned Python packages and GitHub Actions (SHA pins).
+# Every Dependabot PR still goes through CI and Andrew's review.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    # Packages that pin each other must move together. A bump of one alone fails the
+    # install, so each family is one group and one PR (same families as the Identity
+    # Lab, its D39).
+    groups:
+      mcp:
+        patterns:
+          - "mcp"
+          - "mcp-*"
+      httpx2:
+        patterns:
+          - "httpx2"
+          - "httpcore2"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
