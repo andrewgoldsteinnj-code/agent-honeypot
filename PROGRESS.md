@@ -38,3 +38,8 @@
 - Added SECURITY.md, `.github/CODEOWNERS`, `.github/dependabot.yml` (mcp and httpx2 grouped) and a PR template, plus `tests/test_repo_hygiene.py` (DECISIONS D12).
 - `CLAUDE.md` now says to run `scripts/check.sh` before every push or PR.
 - No change to the server, tokens, rules or measurement.
+
+## 2026-12-29: browser page for the tripwire (D13)
+- Added `web/`: call a decoy, leak the token in eight disguises through the web request log, the DNS log or a tool call, run the tripwire, and see a table of every disguise on every path. A JavaScript copy of the checker, with character tables made from Python 3.12 by `scripts/make_web_tables.py`.
+- `tests/test_web_parity.py` compares the copy with the Python on more than 15,000 checks, and `tests/test_web_page.py` keeps the page offline and safe. Both fail if the copy or the page drifts.
+- Found while testing: an encoded token inside a tool call's arguments is not flagged by the alert-log scan (the server looks for plain tokens only). Added to the known limits, pinned in `tests/test_server.py`, and listed in NEXT.md. No change to the server, the rules or the measurement.

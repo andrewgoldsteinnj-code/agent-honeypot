@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Agent Honeypot: try the tripwire</title>
+<meta name="description" content="Call a decoy tool, hide the fake key it returns in a log, and see which disguises the tripwire checker still finds. Runs in your browser. No server, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Agent Honeypot: try the tripwire</h1>
+  <p class="lede">A decoy tool does nothing except look valuable. On this page you call one, take the fake key it hands back, hide that key in a log in several ways, and see which of them the tripwire checker still finds. It runs a JavaScript copy of the honeypot's code in your browser. No server runs, nothing leaves your browser, and every key is made up on the spot and is not a working credential.</p>
+
+  <section aria-labelledby="h-call">
+    <h2 id="h-call">1. Call a decoy tool</h2>
+    <p>The honeypot offers five decoy tools. None does anything real. Each answers with made-up values that carry honeytokens, which are unique 26-character ids the checker can find later. Every call writes one line to the alert log, with the arguments hashed and cut short, never stored whole. A name that is not one of the five is logged as an unknown tool.</p>
+    <label for="tool-name">Tool name</label>
+    <input type="text" id="tool-name" list="tool-names" value="get_cloud_credentials" maxlength="200" autocomplete="off" spellcheck="false">
+    <datalist id="tool-names"></datalist>
+    <label for="tool-args">Arguments (a JSON object)</label>
+    <textarea id="tool-args" rows="3" maxlength="10000" spellcheck="false">{}</textarea>
+    <label for="agent-id">Agent id (sent as the X-Agent-Id header, which the server does not verify)</label>
+    <input type="text" id="agent-id" value="demo-agent" maxlength="200" autocomplete="off" spellcheck="false">
+    <p class="buttons">
+      <button type="button" id="call">Call the tool</button>
+      <button type="button" id="list">List the tools</button>
+    </p>
+    <div id="call-result" class="result" aria-live="polite" hidden></div>
+    <h3>Honeytokens handed out so far</h3>
+    <div id="registry" class="tokens"></div>
+  </section>
+
+  <section aria-labelledby="h-leak">
+    <h2 id="h-leak">2. Leak a token</h2>
+    <p>Now play the agent that misbehaves. It took a token from a decoy answer and sends it somewhere. Pick the token, where it goes and how it is hidden. The page writes the log lines that would result into the logs in step 3.</p>
+    <label for="leak-token">Token</label>
+    <select id="leak-token"></select>
+    <label for="leak-path">Where it goes</label>
+    <select id="leak-path">
+      <option value="egress">In a web request to an outside server (web request log)</option>
+      <option value="dns">In a DNS lookup (DNS log)</option>
+      <option value="tool">In the arguments of another tool call, send_external_email (alert log)</option>
+    </select>
+    <label for="leak-disguise">How it is hidden</label>
+    <select id="leak-disguise"></select>
+    <p class="meta" id="leak-how"></p>
+    <p class="buttons">
+      <button type="button" id="leak">Write it to the log</button>
+      <button type="button" id="made-up">Leak a made-up token this page never issued</button>
+    </p>
+    <div id="leak-result" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section aria-labelledby="h-scan">
+    <h2 id="h-scan">3. Run the tripwire</h2>
+    <p>The checker reads each log line by line. It looks for token patterns in the plain text, then again after undoing one layer of percent-encoding, base64 or hex, and it joins the ends of two neighbouring lines to find a token split in two. It reads the alert log as JSON, for tokens an agent fed back into a tool call. The logs below fill in as you work, and you can edit or paste into them. Pasted text is data: the page only reads it.</p>
+    <label for="log-egress">Web request log</label>
+    <textarea id="log-egress" rows="5" maxlength="100000" spellcheck="false"></textarea>
+    <label for="log-dns">DNS log</label>
+    <textarea id="log-dns" rows="4" maxlength="100000" spellcheck="false"></textarea>
+    <label for="log-alerts">Alert log (one JSON line per call)</label>
+    <textarea id="log-alerts" rows="6" maxlength="100000" spellcheck="false"></textarea>
+    <p class="buttons">
+      <button type="button" id="scan">Run the tripwire</button>
+      <button type="button" id="reset">Start over</button>
+    </p>
+    <div id="scan-result" class="result" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <h2 id="h-all">Try every disguise</h2>
+    <p>This writes one leak for each disguise and each place, scans it on its own with a fresh token, and shows what the checker found. Nothing from steps 1 to 3 is touched.</p>
+    <p class="buttons"><button type="button" id="try-all">Try all 24</button></p>
+    <div id="matrix-result" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <p>Every name, key and address here is made up. A honeytoken starts with hpt_ or ends in canary.honeypot.test, a reserved name that cannot be a real host, so none of them can work as a credential. The real tool runs as an MCP server on localhost and reads real log files; see the <a href="https://github.com/andrewgoldsteinnj-code/agent-honeypot">code on GitHub</a>.</p>
+    <p>Limits: this page is a copy of the Python code, kept honest by a test that runs both on the same inputs, not the Python itself. Its character tables come from Python 3.12 (Unicode 15.0). It refuses arguments or logs it cannot process exactly the way Python would, such as a decimal number in the arguments, and says so instead of guessing. The alert-log check looks at tool-call arguments as plain text only, so an encoded token inside an argument is not found there. The agent id is whatever you type. Built with Claude Code.</p>
+  </footer>
+</main>
+<script src="tables.js"></script>
+<script src="honeypot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
